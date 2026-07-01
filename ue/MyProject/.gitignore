@@ -1,0 +1,15 @@
+﻿
+Binaries/ 
+
+Build/ 
+
+Intermediate/ 
+
+Saved/ 
+
+DerivedDataCache/ 
+
+*.VC.db 
+
+.vs/ 
+

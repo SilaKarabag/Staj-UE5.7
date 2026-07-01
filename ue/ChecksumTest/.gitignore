@@ -1,0 +1,30 @@
+# Unreal Engine
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# IDE
+.vscode/
+.vs/
+.idea/
+
+# Visual Studio
+*.sln
+*.sdf
+*.opensdf
+*.VC.db
+*.opendb
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.vcxproj*
+*.vsconfig
+
+# Logs
+*.log
+*.tlog
+
+# Crash
+*.dmp

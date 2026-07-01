@@ -1,0 +1,60 @@
+OpenSSL’i projeye entegre ettin 
+SHA256 çalışan bir pipeline kurdun 
+File + stream + raw byte ayrımını yaptın 
+Unreal bağımsız hale getirdin 
+Yani “iskelet” bitti.
+  Yarın için net toparlanmış plan
+Bunu yaparsan proje düzgün “final tool” seviyesine gelir:
+  1. OpenSSL modernizasyon (öncelik #1)
+SHA256_* → EVP API
+warning temizliği 
+ hedef: clean build (0 warning)
+  2. Hash API stabilizasyonu
+Şu 3 fonksiyon:
+HashBytes (OK, dokunma) 
+HashFile (istersen bırak / production’da opsiyonel) 
+HashFileStream (asıl production fonksiyonu) 
+ öneri:
+Stream version “main method” olsun.
+  3. Manifest sistemi (asıl value burası)
+Basit JSON veya text:
+file1.txt|hash
+file2.txt|hash
+Sonra:
+Compare current vs manifest 
+değişen dosyaları tespit et 
+ bu seni “tool developer” seviyesine çıkarır
+  4. CLI test (çok basit)
+ChecksumTool.exe generate folder/
+ChecksumTool.exe verify folder/ manifest.txt
+⚙️5. (Opsiyonel ama güçlü) CI hazırlığı
+Yarın değil ama yakın:
+build 
+test 
+fail if hash mismatch 
+  Gerçek durum değerlendirmesi
+Şu anki projen:
+✔ Unreal’dan bağımsız
+✔ C++ tool mimarisi var
+✔ Crypto hashing çalışıyor
+✔ Streaming architecture var
+ Bu zaten “staj projesi bitmiş iskelet” seviyesinde.
+Eksik olan şey:
+polish 
+automation 
+integration (CI + manifest) 
+  Önemli nokta
+Bugün yapamadıkların “eksik” değil:
+Bunlar productization adımları
+Yani:
+core logic bitti 
+artık packaging aşamasındasın 
+  Yarın için kısa hedef cümlesi
+Eğer tek cümlelik hedef yazmak istersen:
+“Unreal bağımsız SHA256 checksum tool’u production-ready hale getirip manifest + CI 
+pipeline ile doğrulama sistemi kurmak”
+İstersen yarın sana:
+manifest parser 
+GitLab CI .yml
+CLI arg parser (argc/argv temiz sistem) 
+clean architecture refactor

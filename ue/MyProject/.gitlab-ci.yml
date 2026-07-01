@@ -1,0 +1,22 @@
+stages: 
+
+  - build_and_test 
+
+ 
+
+build_and_test: 
+
+  stage: build_and_test 
+
+  tags: 
+
+    - windows 
+
+    - unreal 
+
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+
+  script: 
+
+    - powershell -File ci_build.ps1

@@ -1,0 +1,10 @@
+﻿# Unreal Engine Gereksiz Klasörler
+**/Binaries/
+**/Build/
+**/Intermediate/
+**/Saved/
+**/DerivedDataCache/
+**/.vs/
+**/.vscode/
+**/*.VC.db
+**/*.sln.docstates
